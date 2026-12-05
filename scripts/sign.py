@@ -4,10 +4,27 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 JSIGN_VERSION = "7.6"
 JSIGN_SHA256 = "6cf58aa080e7ff82656f320cff8d4a3bff30408df8766806dcba3740dd839fa5"
+
+def download(url, attempts=5):
+    for attempt in range(attempts):
+        try:
+            return urlopen(Request(url, headers={"User-Agent": "curl/8.0"}), timeout=60).read()
+        except HTTPError as error:
+            if error.code < 500 and error.code != 429:
+                raise
+        except (URLError, TimeoutError):
+            pass
+        if attempt < attempts - 1:
+            delay = min(2**attempt, 30)
+            print(f"Download failed ({url}), retrying in {delay}s...", file=sys.stderr)
+            time.sleep(delay)
+    raise RuntimeError(f"failed to download {url}")
+
 
 SIGN_ENV = (
     "AZURE_TENANT_ID",
@@ -40,8 +57,7 @@ jar = Path(__file__).resolve().parent.parent / "deps" / "jsign" / f"jsign-{JSIGN
 
 if not jar.exists():
     print(f"Installing Jsign {JSIGN_VERSION}...")
-    url = f"https://repo1.maven.org/maven2/net/jsign/jsign/{JSIGN_VERSION}/jsign-{JSIGN_VERSION}.jar"
-    data = urlopen(Request(url, headers={"User-Agent": "curl/8.0"}), timeout=60).read()
+    data = download(f"https://github.com/ebourg/jsign/releases/download/{JSIGN_VERSION}/jsign-{JSIGN_VERSION}.jar")
     if hashlib.sha256(data).hexdigest() != JSIGN_SHA256:
         sys.exit("jsign: checksum mismatch")
     jar.parent.mkdir(parents=True, exist_ok=True)
