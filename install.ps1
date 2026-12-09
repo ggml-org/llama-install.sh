@@ -13,6 +13,12 @@ function Die {
     exit 111
 }
 
+function FailIfRequired {
+    if ($env:REQUIRE_RUNTIME) {
+        Die "REQUIRE_RUNTIME is set, not falling back to another backend."
+    }
+}
+
 function Download {
     param($FILE, [string[]]$URL)
     if (Test-Path "$DIR\$FILE") {
@@ -52,6 +58,7 @@ function ProbeCUDA {
         ""
         "  winget install Nvidia.CUDA"
         ""
+        FailIfRequired
         return
     }
     if ($LASTEXITCODE) { return }
@@ -73,6 +80,7 @@ function ProbeROCm {
         ""
         "  https://rocm.docs.amd.com/projects/install-on-windows/en/latest/install/install.html"
         ""
+        FailIfRequired
         return
     }
     if ($LASTEXITCODE) { return }
