@@ -6,9 +6,6 @@ on:
       preset:
         type: string
         default: 'x86_64-linux-cuda-80'
-      cuda_code:
-        type: string
-        default: '128'
       deploy:
         type: boolean
       llamacpp_repo:
@@ -31,12 +28,12 @@ permissions:
 jobs:
   build:
     runs-on: ${{ startsWith(inputs.preset, 'aarch64-') && 'ubuntu-22.04-arm' || 'ubuntu-22.04' }}
+    env:
+      PRESET: ${{ inputs.preset }}
     steps:
       - uses: actions/checkout@v5
 
       - name: Install cuda and clang
-        env:
-          CUDA_CODE: ${{ inputs.cuda_code }}
         run: |
           python scripts/install-cuda.py
           python scripts/install-clang.py cuda
@@ -49,7 +46,6 @@ jobs:
           BORINGSSL_VERSION: ${{ inputs.boringssl_version }}
           HF_TOKEN: ${{ secrets.HF_TOKEN_READ }}
           HF_REPO: ${{ vars.HF_REPO }}
-          PRESET: ${{ inputs.preset }}
         shell: bash
         run: cmake --workflow --preset "$PRESET"
 

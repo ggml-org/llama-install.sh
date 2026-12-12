@@ -1,4 +1,3 @@
-import os
 import platform
 import shutil
 import sys
@@ -9,9 +8,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import cuda
 from versions import CLANG_VERSIONS
-
-CLANG_CUDA_MAX = {"128": "19", "129": "19", "130": "20", "134": "22"}
 
 ROOT = Path.cwd() / "deps" / "clang"
 DEST = ROOT.with_suffix(".tmp")
@@ -51,12 +49,7 @@ def detect_os():
 
 def resolve_version(arg):
     if arg == "cuda":
-        # newest clang the installed CUDA accepts as nvcc host compiler
-        code = os.getenv("CUDA_CODE")
-        if code not in CLANG_CUDA_MAX:
-            codes = ", ".join(sorted(CLANG_CUDA_MAX))
-            sys.exit(f"Unknown CUDA_CODE '{code}' (expected one of: {codes})")
-        arg = CLANG_CUDA_MAX[code]
+        arg = cuda.CLANG_CUDA_MAX[cuda.code()]
     if arg in CLANG_VERSIONS:
         return CLANG_VERSIONS[arg]
     parts = arg.split(".")

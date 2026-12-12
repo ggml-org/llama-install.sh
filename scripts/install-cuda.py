@@ -12,18 +12,12 @@ from functools import wraps
 from pathlib import Path
 from urllib.request import urlopen
 
+import cuda
 from versions import CUDA_VERSIONS
 
 URL = "https://developer.download.nvidia.com/compute/cuda/redist"
 
-def cuda_version():
-    code = os.getenv("CUDA_CODE")
-    if code in CUDA_VERSIONS:
-        return CUDA_VERSIONS[code]
-    codes = ", ".join(sorted(CUDA_VERSIONS))
-    sys.exit(f"Unknown CUDA_CODE '{code}' (expected one of: {codes})")
-
-VERSION = cuda_version()
+VERSION = CUDA_VERSIONS[cuda.code()]
 
 ROOT = Path.cwd() / "deps" / "cuda"
 DEST = ROOT.with_suffix(".tmp")
