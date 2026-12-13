@@ -3,14 +3,7 @@ from urllib.request import Request, urlopen
 from pathlib import Path
 from ruamel.yaml import YAML
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import generate
-
-import importlib.util
-spec = importlib.util.spec_from_file_location("install_clang", Path(__file__).with_name("install-clang.py"))
-install_clang = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(install_clang)
-CLANG_CUDA_MAX = install_clang.CLANG_CUDA_MAX
+from cuda import CLANG_CUDA_MAX, presets
 
 updates = {}
 
@@ -29,7 +22,7 @@ with urlopen("https://nightly.repo.amd.com/rocm/whl-next/rocm/") as r:
 with urlopen("https://developer.download.nvidia.com/compute/cuda/redist/") as r:
     index = r.read().decode()
 
-codes = generate.cuda_codes()
+codes = {code for _, code in presets()}
 
 cuda_versions = {}
 for code in sorted(codes):
