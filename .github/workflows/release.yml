@@ -27,23 +27,13 @@ jobs:
       llamacpp_commit: ${{ steps.llamacpp.outputs.llamacpp_commit }}
       llamacpp_version: ${{ steps.llamacpp.outputs.llamacpp_version }}
       boringssl_version: ${{ steps.tags.outputs.boringssl_version }}
-      write_latest: ${{ steps.tags.outputs.write_latest }}
+      write_latest: ${{ steps.llamacpp.outputs.write_latest }}
     steps:
-      - name: Get tags
+      - name: Get BoringSSL tag
         id: tags
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          WRITE_LATEST_INPUT: ${{ inputs.write_latest }}
         run: |
           BORINGSSL_VERSION=$(git ls-remote --tags https://boringssl.googlesource.com/boringssl | sed -nE 's,.*/tags/(0\.[0-9]+\.0)$,\1,p' | sort | tail -n 1)
-          if [ "$EVENT_NAME" = "schedule" ]
-          then WRITE_LATEST="true"
-          else WRITE_LATEST="$WRITE_LATEST_INPUT"
-          fi
-          tee -a "$GITHUB_OUTPUT" <<EOF
-          boringssl_version=$BORINGSSL_VERSION
-          write_latest=$WRITE_LATEST
-          EOF
+          echo "boringssl_version=$BORINGSSL_VERSION" | tee -a "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v5
 
@@ -52,13 +42,26 @@ jobs:
         env:
           LLAMACPP_REPO: ${{ inputs.llamacpp_repo }}
           LLAMACPP_VERSION: ${{ inputs.llamacpp_version }}
-          VERSION: ${{ inputs.llamacpp_version }}
+          WRITE_LATEST: ${{ github.event_name == 'schedule' || inputs.write_latest }}
         run: |
+          LLAMACPP_VERSION=${LLAMACPP_VERSION#refs/heads/}
           cmake -B build/fetch
-          [ "$VERSION" ] || VERSION="b$(git -C deps/llamacpp rev-list --count HEAD)"
+          cd deps/llamacpp
+          REPO=$(git config --get remote.origin.url)
+          COMMIT=$(git rev-parse HEAD)
+          if [ "${REPO%.git}" = "https://github.com/ggml-org/llama.cpp" ] &&
+             [ "${LLAMACPP_VERSION:-master}" = "master" ] &&
+             [ "$COMMIT" = "$(git rev-parse refs/remotes/origin/master)" ]
+          then
+              VERSION="b$(git rev-list --count HEAD)"
+          else
+              VERSION="g$(git rev-parse --short HEAD)"
+              WRITE_LATEST=false
+          fi
           tee -a "$GITHUB_OUTPUT" <<EOF
-          llamacpp_commit=$(git -C deps/llamacpp rev-parse HEAD)
+          llamacpp_commit=$COMMIT
           llamacpp_version=$VERSION
+          write_latest=$WRITE_LATEST
           EOF
 
       - name: Setup Node
@@ -69,12 +72,12 @@ jobs:
       - name: Build UI assets
         if: ${{ vars.HF_REPO != '' }}
         env:
-          VERSION: ${{ steps.llamacpp.outputs.llamacpp_version }}
+          HF_UI_VERSION: ${{ steps.llamacpp.outputs.llamacpp_version }}
         run: |
           cmake -S deps/llamacpp -B build \
             -DLLAMA_BUILD_UI=ON \
             -DLLAMA_USE_PREBUILT_UI=OFF \
-            -DLLAMA_BUILD_NUMBER="$VERSION"
+            -DLLAMA_BUILD_NUMBER="$HF_UI_VERSION"
           cmake --build build --target llama-ui-assets
           test -s build/ui/apps/chat/dist/index.html
           mkdir -p output
