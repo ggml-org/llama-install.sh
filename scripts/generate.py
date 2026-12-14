@@ -348,8 +348,7 @@ def generate_x86_64_rocm_probe_preset(os_name):
 
 def generate_cuda_platform_presets(os_name, arch):
     windows = os_name == "windows"
-    archs = cuda.ARCHS
-    last_arch = next(reversed(archs))
+    builds = list(cuda.builds(os_name, arch))
 
     compiler = "${sourceDir}/deps/cuda/bin/nvcc"
     flags = "-isystem ${sourceDir}/deps/cuda/include"
@@ -358,24 +357,24 @@ def generate_cuda_platform_presets(os_name, arch):
         "CMAKE_CUDA_FLAGS": ("-diag-suppress 221 " if windows else "") + flags,
     }
     configs = []
-    for name, a, _ in cuda.builds(os_name, arch):
-        targets = a if a == last_arch else f"{a}-real"
+    for name, a, _ in builds:
         baseline = BASELINE_FLAGS[arch]
         if windows and arch == "aarch64":
             baseline = "-march=armv9.2-a"
         configs.append((name, {
             "GGML_CUDA": "ON",
             "GGML_STATIC": "ON",
-            "CMAKE_CUDA_ARCHITECTURES": targets,
+            "CMAKE_CUDA_ARCHITECTURES": f"{a}-real",
             **common,
             "LLAMA_INSTALL_FLAGS": baseline,
         }))
 
+    _, archs, versions = zip(*builds)
     probe = {
         "LLAMA_INSTALL_PROBE": "cuda",
         "LLAMA_INSTALL_PROBE_ARCHS": ",".join(archs),
-        "LLAMA_INSTALL_PROBE_VERSIONS": ",".join(archs.values()),
-        "CMAKE_CUDA_ARCHITECTURES": ";".join(archs),
+        "LLAMA_INSTALL_PROBE_VERSIONS": ",".join(versions),
+        "CMAKE_CUDA_ARCHITECTURES": ";".join(f"{a}-real" for a in dict.fromkeys(archs)),
         **common,
     }
     return [

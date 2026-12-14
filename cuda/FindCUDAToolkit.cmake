@@ -14,11 +14,7 @@ endif()
 
 include("${CMAKE_ROOT}/Modules/FindCUDAToolkit.cmake")
 
-if(NOT CUDAToolkit_FOUND)
-    return()
-endif()
-
-if(NOT _arch_count EQUAL 1)
+if(NOT CUDAToolkit_FOUND OR WIN32 OR LLAMA_INSTALL_PROBE OR NOT _arch_count EQUAL 1)
     return()
 endif()
 
@@ -31,13 +27,7 @@ endif()
 
 find_program(_CUDA_CUOBJDUMP cuobjdump HINTS ${CUDAToolkit_BIN_DIR})
 
-list(GET CMAKE_CUDA_ARCHITECTURES 0 _arch_raw)
-string(REGEX REPLACE "-.*" "" _arch "${_arch_raw}")
-
-set(_keep_ptx OFF)
-if(_arch_raw STREQUAL _arch)
-    set(_keep_ptx ON)
-endif()
+string(REGEX REPLACE "-real$" "" _arch "${CMAKE_CUDA_ARCHITECTURES}")
 
 set(_pruned_dir "${CMAKE_CURRENT_BINARY_DIR}/pruned_libs")
 file(MAKE_DIRECTORY ${_pruned_dir})
@@ -99,10 +89,6 @@ foreach(_lib cublas cublasLt)
             list(APPEND _prune_args -gencode arch=compute_${_a},code=sm_${_a})
         endif()
     endforeach()
-
-    if(_keep_ptx)
-        list(APPEND _prune_args -gencode arch=compute_${_prune_arch},code=compute_${_prune_arch})
-    endif()
 
     set(_dst "${_pruned_dir}/lib${_lib}_sm${_arch}.a")
     message(STATUS "Pruning ${_lib} for architectures ${_prune_archs}...")

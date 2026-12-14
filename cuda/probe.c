@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <cuda.h>
 
 #ifndef PROBE_ARCH
@@ -14,8 +15,18 @@
 #endif
 
 #ifdef _WIN32
+#include <wchar.h>
 #include <windows.h>
 #endif
+
+static int
+supports(int arch, int device_arch)
+{
+    if (arch / 10 == 12)
+        return arch == device_arch;
+
+    return arch / 10 == device_arch / 10 && arch <= device_arch;
+}
 
 int
 main(void)
@@ -26,10 +37,9 @@ main(void)
         (void)epoll_pwait2(-1, &(struct epoll_event){0}, 0, NULL, NULL);
 #endif
 
-    int arch[] = { PROBE_ARCH };
-    int n_arch = sizeof(arch) / sizeof(arch[0]);
-
+    const int arch[] = { PROBE_ARCH };
     int version[] = { PROBE_VERSION };
+    const int n_arch = sizeof(arch) / sizeof(arch[0]);
 
     int driver = 0;
 
@@ -44,8 +54,7 @@ main(void)
     if (cuDeviceGetCount(&count) != CUDA_SUCCESS || !count)
         return 3;
 
-    int best_arch = 0;
-    int last_arch = arch[n_arch - 1];
+    int min_arch = 0, max_arch = 0;
 
     for (int i = 0; i < count; i++) {
         CUdevice device;
@@ -55,37 +64,50 @@ main(void)
 
         int major = 0, minor = 0;
 
-        cuDeviceGetAttribute(&major, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR, device);
-        cuDeviceGetAttribute(&minor, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR, device);
+        if (cuDeviceGetAttribute(&major, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR, device) != CUDA_SUCCESS ||
+            cuDeviceGetAttribute(&minor, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR, device) != CUDA_SUCCESS)
+            continue;
 
         int device_arch = major * 10 + minor;
 
-        for (int j = 0; j < n_arch; j++) {
-            int a = arch[j];
-            int need = (version[j] / 10) * 1000 + (version[j] % 10) * 10;
-            if (driver >= need && a <= device_arch && a > best_arch &&
-                (a / 10 == device_arch / 10 || a == last_arch)) {
-                best_arch = a;
-            }
-        }
+        if (!min_arch || device_arch < min_arch)
+            min_arch = device_arch;
+
+        if (device_arch > max_arch)
+            max_arch = device_arch;
     }
-    if (!best_arch)
-        return 4;
+    int status = 4;
+
+    for (;;) {
+        int best = -1;
+
+        for (int i = 0; i < n_arch; i++) {
+            int v = version[i];
+            if (!v || driver < (v / 10) * 1000 + (v % 10) * 10)
+                continue;
+            if (!supports(arch[i], min_arch) || !supports(arch[i], max_arch))
+                continue;
+            if (best < 0 || arch[i] > arch[best] || (arch[i] == arch[best] && v > version[best]))
+                best = i;
+        }
+        if (best < 0)
+            return status;
 
 #ifdef _WIN32
-    int cublas_major = 0;
-
-    if (LoadLibraryW(L"cublas64_13.dll")) {
-        cublas_major = 13;
-    } else if (LoadLibraryW(L"cublas64_12.dll")) {
-        cublas_major = 12;
-    } else {
-        return 5;
-    }
-
-    printf("%d %d\n", best_arch, cublas_major);
+        int major = version[best] / 10;
+        wchar_t blas[32];
+        swprintf(blas, 32, L"cublas64_%d.dll", major);
+        if (!LoadLibraryW(blas)) {
+            for (int i = 0; i < n_arch; i++)
+                if (version[i] / 10 == major)
+                    version[i] = 0;
+            status = 5;
+            continue;
+        }
+        printf("%d %d\n", arch[best], major);
 #else
-    printf("%d\n", best_arch);
+        printf("%d\n", arch[best]);
 #endif
-    return 0;
+        return 0;
+    }
 }
