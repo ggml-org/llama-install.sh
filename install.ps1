@@ -127,8 +127,9 @@ function Main {
     } else {
         Die "Invalid version: $LLAMA_VERSION"
     }
-    $INSTALL_DIR = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps"
-    if (!$env:FORCE_UPDATE -and (Test-Path "$INSTALL_DIR\llama.exe") -and (& "$INSTALL_DIR\llama.exe" version | Out-String).Contains($STAMP)) {
+    $EXE = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\llama.exe"
+    if (Test-Path -LiteralPath $EXE -PathType Container) { Die "$EXE is a directory" }
+    if (!$env:FORCE_UPDATE -and (Test-Path -LiteralPath $EXE) -and (& $EXE version | Out-String).Contains($STAMP)) {
         "Already up to date"
         ""
         "To force an update, run:"
@@ -139,8 +140,10 @@ function Main {
         return
     }
     $DIR = Join-Path $env:LOCALAPPDATA "llama-app"
-    Remove-Item $DIR -Recurse -Force 2>$null
-    New-Item -Path $DIR -Force -ItemType "Directory" | Out-Null
+    Remove-Item -LiteralPath $DIR -Recurse -Force -ErrorAction SilentlyContinue
+    if (!(New-Item -Path $DIR -ItemType Directory -ErrorAction SilentlyContinue)) {
+        Die "Cannot recreate $DIR. Close any running llama.exe and retry."
+    }
 
     if (!(Test-Path "$DIR\llama.exe")) { ProbeCUDA   }
     if (!(Test-Path "$DIR\llama.exe")) { ProbeROCm   }
@@ -162,11 +165,27 @@ function Main {
     if (!$Version.Contains($STAMP)) {
         Die "Version mismatch: expected $LLAMA_VERSION, got $Version"
     }
-    if (Test-Path "$INSTALL_DIR\llama.exe") {
-        Move-Item "$INSTALL_DIR\llama.exe" "$DIR\llama.exe.old" -Force
+    $OLD = Join-Path $DIR "llama.exe.old"
+    $MovedOld = $false
+    try {
+        if (Test-Path -LiteralPath $EXE) {
+            if (Test-Path -LiteralPath $EXE -PathType Container) { Die "$EXE is a directory" }
+            Move-Item -LiteralPath $EXE -Destination $OLD -Force -ErrorAction Stop
+            $MovedOld = $true
+        }
+        Move-Item -LiteralPath "$DIR\llama.exe" -Destination $EXE -ErrorAction Stop
+    } catch {
+        $Err = "Failed to install llama.exe. $_"
+        if ($MovedOld) {
+            try {
+                Move-Item -LiteralPath $OLD -Destination $EXE -ErrorAction Stop
+            } catch {
+                Die $Err, "Failed to restore llama.exe from $OLD. $_"
+            }
+        }
+        Die $Err
     }
-    Move-Item "$DIR\llama.exe" "$INSTALL_DIR\llama.exe" -Force
-    Remove-Item $DIR -Recurse -Force 2>$null
+    Remove-Item -LiteralPath $DIR -Recurse -Force -ErrorAction SilentlyContinue
 
     "Installation completed successfully"
     ""
