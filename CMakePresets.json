@@ -3029,7 +3029,7 @@
         "LLAMA_INSTALL_ARCH": "aarch64",
         "GGML_CUDA": "ON",
         "GGML_STATIC": "ON",
-        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc",
         "CMAKE_CUDA_FLAGS": "-isystem ${sourceDir}/deps/cuda/include",
         "LLAMA_INSTALL_FLAGS": "-march=armv8.2-a"
@@ -3047,7 +3047,7 @@
         "LLAMA_INSTALL_PROBE": "cuda",
         "LLAMA_INSTALL_PROBE_ARCHS": "75,80,86,89,90,100,120,121",
         "LLAMA_INSTALL_PROBE_VERSIONS": "128,128,128,128,128,128,128,129",
-        "CMAKE_CUDA_ARCHITECTURES": "75;80;86;89;90;100;120;121",
+        "CMAKE_CUDA_ARCHITECTURES": "75-real;80-real;86-real;89-real;90-real;100-real;120-real;121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc",
         "CMAKE_CUDA_FLAGS": "-isystem ${sourceDir}/deps/cuda/include"
       },
@@ -3182,7 +3182,7 @@
         "LLAMA_INSTALL_ARCH": "x86_64",
         "GGML_CUDA": "ON",
         "GGML_STATIC": "ON",
-        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc",
         "CMAKE_CUDA_FLAGS": "-isystem ${sourceDir}/deps/cuda/include",
         "LLAMA_INSTALL_FLAGS": "-march=x86-64-v3"
@@ -3200,7 +3200,7 @@
         "LLAMA_INSTALL_PROBE": "cuda",
         "LLAMA_INSTALL_PROBE_ARCHS": "75,80,86,89,90,100,120,121",
         "LLAMA_INSTALL_PROBE_VERSIONS": "128,128,128,128,128,128,128,129",
-        "CMAKE_CUDA_ARCHITECTURES": "75;80;86;89;90;100;120;121",
+        "CMAKE_CUDA_ARCHITECTURES": "75-real;80-real;86-real;89-real;90-real;100-real;120-real;121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc",
         "CMAKE_CUDA_FLAGS": "-isystem ${sourceDir}/deps/cuda/include"
       },
@@ -3216,7 +3216,7 @@
         "LLAMA_INSTALL_ARCH": "aarch64",
         "GGML_CUDA": "ON",
         "GGML_STATIC": "ON",
-        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include",
         "LLAMA_INSTALL_FLAGS": "-march=armv9.2-a"
@@ -3232,9 +3232,9 @@
         "LLAMA_INSTALL_OS": "windows",
         "LLAMA_INSTALL_ARCH": "aarch64",
         "LLAMA_INSTALL_PROBE": "cuda",
-        "LLAMA_INSTALL_PROBE_ARCHS": "75,80,86,89,90,100,120,121",
-        "LLAMA_INSTALL_PROBE_VERSIONS": "128,128,128,128,128,128,128,129",
-        "CMAKE_CUDA_ARCHITECTURES": "75;80;86;89;90;100;120;121",
+        "LLAMA_INSTALL_PROBE_ARCHS": "121",
+        "LLAMA_INSTALL_PROBE_VERSIONS": "134",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include"
       },
@@ -3369,7 +3369,7 @@
         "LLAMA_INSTALL_ARCH": "x86_64",
         "GGML_CUDA": "ON",
         "GGML_STATIC": "ON",
-        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include",
         "LLAMA_INSTALL_FLAGS": "-march=x86-64-v3"
@@ -3505,7 +3505,7 @@
         "LLAMA_INSTALL_ARCH": "x86_64",
         "GGML_CUDA": "ON",
         "GGML_STATIC": "ON",
-        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_ARCHITECTURES": "121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include",
         "LLAMA_INSTALL_FLAGS": "-march=x86-64-v3"
@@ -3521,9 +3521,9 @@
         "LLAMA_INSTALL_OS": "windows",
         "LLAMA_INSTALL_ARCH": "x86_64",
         "LLAMA_INSTALL_PROBE": "cuda",
-        "LLAMA_INSTALL_PROBE_ARCHS": "75,80,86,89,90,100,120,121",
-        "LLAMA_INSTALL_PROBE_VERSIONS": "128,128,128,128,128,128,128,129",
-        "CMAKE_CUDA_ARCHITECTURES": "75;80;86;89;90;100;120;121",
+        "LLAMA_INSTALL_PROBE_ARCHS": "75,80,86,89,90,100,120,121,75,80,86,89,90,100,120,121",
+        "LLAMA_INSTALL_PROBE_VERSIONS": "128,128,128,128,128,128,128,129,130,130,130,130,130,130,130,130",
+        "CMAKE_CUDA_ARCHITECTURES": "75-real;80-real;86-real;89-real;90-real;100-real;120-real;121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include"
       },

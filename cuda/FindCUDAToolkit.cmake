@@ -14,30 +14,20 @@ endif()
 
 include("${CMAKE_ROOT}/Modules/FindCUDAToolkit.cmake")
 
-if(NOT CUDAToolkit_FOUND)
-    return()
-endif()
-
-if(NOT _arch_count EQUAL 1)
+if(NOT CUDAToolkit_FOUND OR WIN32 OR LLAMA_INSTALL_PROBE OR NOT _arch_count EQUAL 1)
     return()
 endif()
 
 find_program(_CUDA_NVPRUNE nvprune HINTS ${CUDAToolkit_BIN_DIR})
+find_program(_CUDA_CUOBJDUMP cuobjdump HINTS ${CUDAToolkit_BIN_DIR})
 
-if(NOT _CUDA_NVPRUNE)
-    message(STATUS "nvprune not found; skipping CUDA static-lib pruning")
+if(NOT _CUDA_NVPRUNE OR NOT _CUDA_CUOBJDUMP)
+    message(STATUS "nvprune or cuobjdump not found; skipping CUDA static-lib pruning")
     return()
 endif()
 
-find_program(_CUDA_CUOBJDUMP cuobjdump HINTS ${CUDAToolkit_BIN_DIR})
-
-list(GET CMAKE_CUDA_ARCHITECTURES 0 _arch_raw)
-string(REGEX REPLACE "-.*" "" _arch "${_arch_raw}")
-
-set(_keep_ptx OFF)
-if(_arch_raw STREQUAL _arch)
-    set(_keep_ptx ON)
-endif()
+string(REGEX MATCH "^[0-9]+" _arch "${CMAKE_CUDA_ARCHITECTURES}")
+math(EXPR _major "${_arch} / 10")
 
 set(_pruned_dir "${CMAKE_CURRENT_BINARY_DIR}/pruned_libs")
 file(MAKE_DIRECTORY ${_pruned_dir})
@@ -48,71 +38,41 @@ foreach(_lib cublas cublasLt)
         continue() # already pruned (re-entrant find_package call)
     endif()
 
-    set(_prune_arch ${_arch})
-
-    set(_available "")
-    if(_CUDA_CUOBJDUMP)
-        execute_process(
-            COMMAND ${_CUDA_CUOBJDUMP} --list-elf "${_loc}"
-            OUTPUT_VARIABLE _dump
-            RESULT_VARIABLE _dump_rc
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_QUIET
-        )
-        if(NOT _dump_rc)
-            string(REPLACE "\n" ";" _dump_lines "${_dump}")
-            foreach(_line ${_dump_lines})
-                if(_line MATCHES "sm_([0-9]+)")
-                    list(APPEND _available ${CMAKE_MATCH_1})
-                endif()
-            endforeach()
-            list(REMOVE_DUPLICATES _available)
-        endif()
-    endif()
-
-    if(NOT _available)
+    execute_process(
+        COMMAND ${_CUDA_CUOBJDUMP} --list-elf "${_loc}"
+        OUTPUT_VARIABLE _dump
+        RESULT_VARIABLE _rc
+        ERROR_QUIET
+    )
+    if(_rc OR NOT _dump MATCHES "sm_[0-9]+[af]?[.]cubin")
         message(WARNING "Cannot detect ${_lib} architectures; skipping CUDA static-lib pruning")
         continue()
     endif()
 
-    set(_best 0)
-    foreach(_a ${_available})
-        if(_a LESS_EQUAL ${_arch} AND _a GREATER ${_best})
-            set(_best ${_a})
-        endif()
-    endforeach()
-    if(_best)
-        set(_prune_arch ${_best})
-    elseif(NOT _CUDA_CUOBJDUMP)
-        message(WARNING "cuobjdump not found; cannot detect ${_lib} archs")
-    elseif(_available)
-        message(FATAL_ERROR "No architecture <= sm_${_arch} found in ${_lib}; pruned library would be empty")
+    # cuBLAS needs earlier minors, and a shared build can also run on later minors.
+    string(REGEX MATCHALL "sm_${_major}[0-9]f?[.]cubin" _codes "${_dump}")
+    if(NOT _codes)
+        message(FATAL_ERROR "No SM ${_major}.x images found in ${_lib}")
     endif()
+    list(TRANSFORM _codes REPLACE "[.]cubin$" "")
 
-    math(EXPR _prune_major "${_prune_arch} / 10")
-    set(_prune_archs "")
+    # CUDA 12.9 cuobjdump lists sm_120f as sm_120. nvprune distinguishes the two.
+    if(CUDAToolkit_VERSION VERSION_GREATER_EQUAL "12.9" AND "sm_120" IN_LIST _codes)
+        list(APPEND _codes sm_120f)
+    endif()
+    list(REMOVE_DUPLICATES _codes)
+
     set(_prune_args "")
-    foreach(_a ${_available})
-        math(EXPR _major "${_a} / 10")
-        if(_major EQUAL _prune_major AND _a LESS_EQUAL _prune_arch)
-            list(APPEND _prune_archs ${_a})
-            list(APPEND _prune_args -gencode arch=compute_${_a},code=sm_${_a})
-        endif()
+    foreach(_code IN LISTS _codes)
+        list(APPEND _prune_args -gencode code=${_code})
     endforeach()
-
-    if(_keep_ptx)
-        list(APPEND _prune_args -gencode arch=compute_${_prune_arch},code=compute_${_prune_arch})
-    endif()
 
     set(_dst "${_pruned_dir}/lib${_lib}_sm${_arch}.a")
-    message(STATUS "Pruning ${_lib} for architectures ${_prune_archs}...")
+    message(STATUS "Pruning ${_lib} for architectures ${_codes}...")
     execute_process(
         COMMAND ${_CUDA_NVPRUNE} ${_prune_args} -o "${_dst}" "${_loc}"
         OUTPUT_QUIET
-        RESULT_VARIABLE _rc
+        COMMAND_ERROR_IS_FATAL ANY
     )
-    if(_rc)
-        message(FATAL_ERROR "nvprune failed (rc=${_rc}) pruning ${_lib}")
-    endif()
     set_target_properties(CUDA::${_lib}_static PROPERTIES IMPORTED_LOCATION "${_dst}")
 endforeach()
