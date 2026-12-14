@@ -50,8 +50,7 @@ jobs:
           REPO=$(git config --get remote.origin.url)
           COMMIT=$(git rev-parse HEAD)
           if [ "${REPO%.git}" = "https://github.com/ggml-org/llama.cpp" ] &&
-             [ "${LLAMACPP_VERSION:-master}" = "master" ] &&
-             [ "$COMMIT" = "$(git rev-parse refs/remotes/origin/master)" ]
+             [ "${LLAMACPP_VERSION:-master}" = "master" ]
           then
               VERSION="b$(git rev-list --count HEAD)"
           else
@@ -72,12 +71,12 @@ jobs:
       - name: Build UI assets
         if: ${{ vars.HF_REPO != '' }}
         env:
-          HF_UI_VERSION: ${{ steps.llamacpp.outputs.llamacpp_version }}
+          VERSION: ${{ steps.llamacpp.outputs.llamacpp_version }}
         run: |
           cmake -S deps/llamacpp -B build \
             -DLLAMA_BUILD_UI=ON \
             -DLLAMA_USE_PREBUILT_UI=OFF \
-            -DLLAMA_BUILD_NUMBER="$HF_UI_VERSION"
+            -DLLAMA_BUILD_NUMBER="$VERSION"
           cmake --build build --target llama-ui-assets
           test -s build/ui/apps/chat/dist/index.html
           mkdir -p output
