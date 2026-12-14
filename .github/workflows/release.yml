@@ -697,6 +697,7 @@ jobs:
       fail-fast: false
       matrix:
         preset:
+          - aarch64-windows-cuda-13-103
           - aarch64-windows-cuda-13-121
     uses: ./.github/workflows/build-any-windows-cuda.yml
     with:
