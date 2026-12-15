@@ -139,7 +139,7 @@ function Main {
         return
     }
     $DIR = Join-Path $env:LOCALAPPDATA "llama-app"
-    Remove-Item $DIR -Recurse -Force 2>$null
+    Remove-Item $DIR -Recurse -Force -ErrorAction SilentlyContinue
     New-Item -Path $DIR -Force -ItemType "Directory" | Out-Null
 
     if (!(Test-Path "$DIR\llama.exe")) { ProbeCUDA   }
@@ -163,10 +163,10 @@ function Main {
         Die "Version mismatch: expected $LLAMA_VERSION, got $Version"
     }
     if (Test-Path "$INSTALL_DIR\llama.exe") {
-        Move-Item "$INSTALL_DIR\llama.exe" "$DIR\llama.exe.old" -Force
+        Move-Item "$INSTALL_DIR\llama.exe" "$DIR\llama.exe.old" -Force -ErrorAction SilentlyContinue
     }
-    Move-Item "$DIR\llama.exe" "$INSTALL_DIR\llama.exe" -Force
-    Remove-Item $DIR -Recurse -Force 2>$null
+    Move-Item "$DIR\llama.exe" "$INSTALL_DIR\llama.exe" -Force -ErrorAction Stop
+    Remove-Item $DIR -Recurse -Force -ErrorAction SilentlyContinue
 
     "Installation completed successfully"
     ""
