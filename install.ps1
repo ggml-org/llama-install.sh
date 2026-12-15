@@ -49,8 +49,8 @@ function ProbeCUDA {
     if (!(Download "cuda-probe.exe" "$ARCH/windows/cuda/probe/probe.exe.zst")) { return }
     $CONFIG = & "$DIR\cuda-probe.exe" 2>$null
     if ($LASTEXITCODE -eq 5) {
-        "NVIDIA GPU detected, but the CUDA Toolkit is not installed."
-        "To enable CUDA acceleration, install it from:"
+        "NVIDIA GPU detected, but cuBLAS could not be loaded or initialized."
+        "Check your PATH or install the latest CUDA Toolkit from:"
         ""
         "  https://developer.nvidia.com/cuda-downloads"
         ""
