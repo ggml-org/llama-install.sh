@@ -15,9 +15,14 @@
 #endif
 
 #ifdef _WIN32
+#include <cublas_v2.h>
 #include <wchar.h>
 #include <windows.h>
+typedef cublasStatus_t (CUBLASWINAPI *cublas_create_fn)(cublasHandle_t *);
+typedef cublasStatus_t (CUBLASWINAPI *cublas_destroy_fn)(cublasHandle_t);
 #endif
+
+#define MAX_DEVICES 16 // GGML_CUDA_MAX_DEVICES
 
 static int
 supports(int arch, int device_arch)
@@ -35,6 +40,8 @@ main(void)
     // Force GLIBC_2.35, waiting for a better solution
     if (getenv("_probe_glibc_floor"))
         (void)epoll_pwait2(-1, &(struct epoll_event){0}, 0, NULL, NULL);
+#elif defined(_WIN32)
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
 #endif
 
     const int arch[] = { PROBE_ARCH };
@@ -50,15 +57,16 @@ main(void)
         return 1;
 
     int count = 0;
-
     if (cuDeviceGetCount(&count) != CUDA_SUCCESS || count <= 0)
         return 3;
 
-    // ggml_cuda_init asserts that the physical count fits GGML_CUDA_MAX_DEVICES.
-    if (count > 16)
+    if (count > MAX_DEVICES)
         return 4;
 
-    struct range { int min, max; } discrete = {0}, integrated = {0};
+    struct range {
+        int min, max, count;
+        CUdevice devices[MAX_DEVICES];
+    } discrete = {0}, integrated = {0};
 
     for (int i = 0; i < count; i++) {
         CUdevice device;
@@ -74,7 +82,9 @@ main(void)
             return 4;
 
         struct range *r = igpu ? &integrated : &discrete;
+        r->devices[r->count++] = device;
         int sm = major * 10 + minor;
+
         if (!r->min || sm < r->min)
             r->min = sm;
         if (sm > r->max)
@@ -103,7 +113,31 @@ main(void)
         int major = version[best] / 10;
         wchar_t blas[32];
         swprintf(blas, 32, L"cublas64_%d.dll", major);
-        if (!LoadLibraryW(blas)) {
+        HMODULE lib = LoadLibraryW(blas);
+
+        cublas_create_fn create = lib ? (cublas_create_fn)GetProcAddress(lib, "cublasCreate_v2") : NULL;
+        cublas_destroy_fn destroy = lib ? (cublas_destroy_fn)GetProcAddress(lib, "cublasDestroy_v2") : NULL;
+        int ok = create && destroy;
+
+        for (int i = 0; ok && i < gpus.count; i++) {
+            CUcontext ctx;
+            if (cuDevicePrimaryCtxRetain(&ctx, gpus.devices[i]) != CUDA_SUCCESS ||
+                cuCtxSetCurrent(ctx) != CUDA_SUCCESS)
+                return 4;
+
+            cublasHandle_t handle;
+            cublasStatus_t res = create(&handle);
+            if (res == CUBLAS_STATUS_SUCCESS)
+                destroy(handle);
+
+            cuCtxSetCurrent(NULL);
+            cuDevicePrimaryCtxRelease(gpus.devices[i]);
+
+            if (res == CUBLAS_STATUS_ALLOC_FAILED)
+                return 4;
+            ok = res == CUBLAS_STATUS_SUCCESS;
+        }
+        if (!ok) {
             // All builds of this CUDA major use the same cuBLAS DLL.
             for (int i = 0; i < n_builds; i++)
                 if (version[i] / 10 == major)
