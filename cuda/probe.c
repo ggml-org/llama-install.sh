@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <cuda.h>
 
 #ifndef PROBE_ARCH
@@ -14,8 +15,18 @@
 #endif
 
 #ifdef _WIN32
+#include <wchar.h>
 #include <windows.h>
 #endif
+
+static int
+supports(int arch, int device_arch)
+{
+    // llama.cpp builds SM 12.x as architecture-specific 12xa.
+    if (arch / 10 == 12)
+        return arch == device_arch;
+    return arch / 10 == device_arch / 10 && arch <= device_arch;
+}
 
 int
 main(void)
@@ -26,66 +37,84 @@ main(void)
         (void)epoll_pwait2(-1, &(struct epoll_event){0}, 0, NULL, NULL);
 #endif
 
-    int arch[] = { PROBE_ARCH };
-    int n_arch = sizeof(arch) / sizeof(arch[0]);
-
+    const int arch[] = { PROBE_ARCH };
     int version[] = { PROBE_VERSION };
-
-    int driver = 0;
-
-    if (cuDriverGetVersion(&driver) != CUDA_SUCCESS)
-        return 1;
+    const int n_builds = sizeof(arch) / sizeof(arch[0]);
+    _Static_assert(sizeof(arch) == sizeof(version), "Missing CUDA build version");
 
     if (cuInit(0) != CUDA_SUCCESS)
         return 2;
 
+    int driver = 0;
+    if (cuDriverGetVersion(&driver) != CUDA_SUCCESS)
+        return 1;
+
     int count = 0;
 
-    if (cuDeviceGetCount(&count) != CUDA_SUCCESS || !count)
+    if (cuDeviceGetCount(&count) != CUDA_SUCCESS || count <= 0)
         return 3;
 
-    int best_arch = 0;
-    int last_arch = arch[n_arch - 1];
+    // ggml_cuda_init asserts that the physical count fits GGML_CUDA_MAX_DEVICES.
+    if (count > 16)
+        return 4;
+
+    struct range { int min, max; } discrete = {0}, integrated = {0};
 
     for (int i = 0; i < count; i++) {
         CUdevice device;
 
         if (cuDeviceGet(&device, i) != CUDA_SUCCESS)
-            continue;
+            return 4;
 
-        int major = 0, minor = 0;
+        int major, minor, igpu = 0;
 
-        cuDeviceGetAttribute(&major, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR, device);
-        cuDeviceGetAttribute(&minor, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR, device);
+        if (cuDeviceGetAttribute(&major, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MAJOR, device) != CUDA_SUCCESS ||
+            cuDeviceGetAttribute(&minor, CU_DEVICE_ATTRIBUTE_COMPUTE_CAPABILITY_MINOR, device) != CUDA_SUCCESS ||
+            (count > 1 && cuDeviceGetAttribute(&igpu, CU_DEVICE_ATTRIBUTE_INTEGRATED, device) != CUDA_SUCCESS))
+            return 4;
 
-        int device_arch = major * 10 + minor;
-
-        for (int j = 0; j < n_arch; j++) {
-            int a = arch[j];
-            int need = (version[j] / 10) * 1000 + (version[j] % 10) * 10;
-            if (driver >= need && a <= device_arch && a > best_arch &&
-                (a / 10 == device_arch / 10 || a == last_arch)) {
-                best_arch = a;
-            }
-        }
+        struct range *r = igpu ? &integrated : &discrete;
+        int sm = major * 10 + minor;
+        if (!r->min || sm < r->min)
+            r->min = sm;
+        if (sm > r->max)
+            r->max = sm;
     }
-    if (!best_arch)
-        return 4;
+
+    // llama.cpp uses integrated GPUs by default only when there are no discrete GPUs.
+    const struct range gpus = discrete.max ? discrete : integrated;
+    int status = 4;
+    for (;;) {
+        // Prefer the highest SM shared by the selected GPUs, then the newest toolkit.
+        int best = -1;
+        for (int i = 0; i < n_builds; i++) {
+            int v = version[i];
+            if (!v || driver < (v / 10) * 1000 + (v % 10) * 10)
+                continue;
+            if (!supports(arch[i], gpus.min) || !supports(arch[i], gpus.max))
+                continue;
+            if (best < 0 || arch[i] > arch[best] || (arch[i] == arch[best] && v > version[best]))
+                best = i;
+        }
+        if (best < 0)
+            return status;
 
 #ifdef _WIN32
-    int cublas_major = 0;
-
-    if (LoadLibraryW(L"cublas64_13.dll")) {
-        cublas_major = 13;
-    } else if (LoadLibraryW(L"cublas64_12.dll")) {
-        cublas_major = 12;
-    } else {
-        return 5;
-    }
-
-    printf("%d %d\n", best_arch, cublas_major);
+        int major = version[best] / 10;
+        wchar_t blas[32];
+        swprintf(blas, 32, L"cublas64_%d.dll", major);
+        if (!LoadLibraryW(blas)) {
+            // All builds of this CUDA major use the same cuBLAS DLL.
+            for (int i = 0; i < n_builds; i++)
+                if (version[i] / 10 == major)
+                    version[i] = 0;
+            status = 5;
+            continue;
+        }
+        printf("%d %d\n", arch[best], major);
 #else
-    printf("%d\n", best_arch);
+        printf("%d\n", arch[best]);
 #endif
-    return 0;
+        return 0;
+    }
 }

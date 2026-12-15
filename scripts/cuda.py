@@ -43,12 +43,9 @@ def presets():
 
 def code():
     preset = os.getenv("PRESET")
-    if preset:
-        for name, version in presets():
-            if name == preset:
-                return version
-        sys.exit(f"Unknown CUDA preset '{preset}'")
-    value = os.getenv("CUDA_CODE")
-    if value not in CLANG_CUDA_MAX:
-        sys.exit("Set PRESET to a CUDA preset or CUDA_CODE to one of: " + ", ".join(CLANG_CUDA_MAX))
-    return value
+    if not preset:
+        sys.exit("Set PRESET to a CUDA preset")
+    for name, version in presets():
+        if name == preset:
+            return version
+    sys.exit(f"Unknown CUDA preset '{preset}'")
