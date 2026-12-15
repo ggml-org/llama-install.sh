@@ -13,6 +13,7 @@ ARCHS = {
 }
 
 WINDOWS_ARM64 = {
+    "103": "135", # DGX Station
     "121": "134", # N1X
 }
 
@@ -23,7 +24,7 @@ PLATFORMS = {
     ("windows", "x86_64"):  (ARCHS,         ["12", "13"]),
 }
 
-CLANG_CUDA_MAX = {"128": "19", "129": "19", "130": "20", "134": "22"}
+CLANG_CUDA_MAX = {"128": "19", "129": "19", "130": "20", "134": "22", "135": "22"}
 
 def builds(os_name, arch):
     archs, majors = PLATFORMS[os_name, arch]

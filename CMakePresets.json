@@ -3208,6 +3208,23 @@
       "generator": "Ninja"
     },
     {
+      "name": "aarch64-windows-cuda-13-103",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/cuda/13/103",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "GGML_CUDA": "ON",
+        "GGML_STATIC": "ON",
+        "CMAKE_CUDA_ARCHITECTURES": "103-real",
+        "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
+        "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include",
+        "LLAMA_INSTALL_FLAGS": "-march=armv9.2-a"
+      },
+      "toolchainFile": "toolchains/clang.cmake",
+      "generator": "Ninja"
+    },
+    {
       "name": "aarch64-windows-cuda-13-121",
       "binaryDir": "build/${presetName}",
       "cacheVariables": {
@@ -3232,9 +3249,9 @@
         "LLAMA_INSTALL_OS": "windows",
         "LLAMA_INSTALL_ARCH": "aarch64",
         "LLAMA_INSTALL_PROBE": "cuda",
-        "LLAMA_INSTALL_PROBE_ARCHS": "121",
-        "LLAMA_INSTALL_PROBE_VERSIONS": "134",
-        "CMAKE_CUDA_ARCHITECTURES": "121-real",
+        "LLAMA_INSTALL_PROBE_ARCHS": "103,121",
+        "LLAMA_INSTALL_PROBE_VERSIONS": "135,134",
+        "CMAKE_CUDA_ARCHITECTURES": "103-real;121-real",
         "CMAKE_CUDA_COMPILER": "${sourceDir}/deps/cuda/bin/nvcc.exe",
         "CMAKE_CUDA_FLAGS": "-diag-suppress 221 -isystem ${sourceDir}/deps/cuda/include"
       },
@@ -6211,6 +6228,14 @@
     {
       "name": "x86_64-linux-cuda-probe",
       "configurePreset": "x86_64-linux-cuda-probe",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-cuda-13-103",
+      "configurePreset": "aarch64-windows-cuda-13-103",
       "jobs": 0,
       "targets": [
         "llama-install"
@@ -9995,6 +10020,19 @@
         {
           "type": "build",
           "name": "x86_64-linux-cuda-probe"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-cuda-13-103",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-cuda-13-103"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-cuda-13-103"
         }
       ]
     },

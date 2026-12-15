@@ -498,7 +498,7 @@ def generate_report():
         "## GPU",
         "### CUDA (NVIDIA)",
         make_table(["Architecture"], [
-            [f"`{a}`"] for a in cuda.ARCHS
+            [f"`{a}`"] for a in sorted(cuda.ARCHS | cuda.WINDOWS_ARM64, key=int)
         ]),
         "### ROCm (AMD)",
         make_table(["Architecture", "Features"], [
