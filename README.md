@@ -45,6 +45,12 @@ Launch the server:
 
     llama.exe serve -hf unsloth/Qwen3-4B-GGUF:Q4_0
 
+To skip detection for specific backends, set the variables before running the script:
+
+    $env:SKIP_VULKAN = '1'; irm https://llama.app/install.ps1 | iex
+
+Available options: `SKIP_CUDA`, `SKIP_ROCM`, `SKIP_OPENCL` (Adreno, Windows on Arm), `SKIP_VULKAN`.
+
 ## Enjoy!
 
 Once the server is running with your chosen model, simply open your browser and navigate to:

@@ -582,6 +582,56 @@ jobs:
       llamacpp_commit: ${{ needs.init.outputs.llamacpp_commit }}
       boringssl_version: ${{ needs.init.outputs.boringssl_version }}
     secrets: inherit
+  aarch64-windows-opencl-probe:
+    name: ${{ matrix.preset }}
+    needs:
+      - init
+    strategy:
+      fail-fast: false
+      matrix:
+        preset:
+          - aarch64-windows-opencl-probe
+    uses: ./.github/workflows/build-any-opencl.yml
+    with:
+      preset: ${{ matrix.preset }}
+      deploy: true
+      llamacpp_repo: ${{ inputs.llamacpp_repo }}
+      llamacpp_version: ${{ needs.init.outputs.llamacpp_version }}
+      llamacpp_commit: ${{ needs.init.outputs.llamacpp_commit }}
+      boringssl_version: ${{ needs.init.outputs.boringssl_version }}
+    secrets: inherit
+  aarch64-windows-opencl:
+    name: ${{ matrix.preset }}
+    needs:
+      - init
+      - aarch64-windows-opencl-probe
+    strategy:
+      fail-fast: false
+      matrix:
+        preset:
+          - aarch64-windows-opencl-kk
+          - aarch64-windows-opencl-lk
+          - aarch64-windows-opencl-mk
+          - aarch64-windows-opencl-nk
+          - aarch64-windows-opencl-qk
+          - aarch64-windows-opencl-rk
+          - aarch64-windows-opencl-sk
+          - aarch64-windows-opencl-uk
+          - aarch64-windows-opencl-yk
+          - aarch64-windows-opencl-ml
+          - aarch64-windows-opencl-ql
+          - aarch64-windows-opencl-qm
+          - aarch64-windows-opencl-ym
+          - aarch64-windows-opencl-qn
+    uses: ./.github/workflows/build-any-opencl.yml
+    with:
+      preset: ${{ matrix.preset }}
+      deploy: true
+      llamacpp_repo: ${{ inputs.llamacpp_repo }}
+      llamacpp_version: ${{ needs.init.outputs.llamacpp_version }}
+      llamacpp_commit: ${{ needs.init.outputs.llamacpp_commit }}
+      boringssl_version: ${{ needs.init.outputs.boringssl_version }}
+    secrets: inherit
   aarch64-linux-cuda-probe:
     name: ${{ matrix.preset }}
     needs:
@@ -904,6 +954,7 @@ jobs:
       - x86_64-linux-vulkan
       - aarch64-windows-vulkan
       - x86_64-windows-vulkan
+      - aarch64-windows-opencl
       - aarch64-linux-cuda
       - x86_64-linux-cuda
       - aarch64-windows-cuda

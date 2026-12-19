@@ -1,0 +1,72 @@
+name: Build any opencl
+
+on:
+  workflow_call:
+    inputs: &common_inputs
+      preset:
+        type: string
+        default: 'opencl'
+      deploy:
+        type: boolean
+      llamacpp_repo:
+        type: string
+      llamacpp_version:
+        type: string
+      llamacpp_commit:
+        type: string
+      boringssl_repo:
+        type: string
+      boringssl_version:
+        type: string
+
+  workflow_dispatch:
+    inputs: *common_inputs
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Zig and OpenCL
+        run: |
+          python scripts/install-zig.py
+          python scripts/install-opencl.py
+
+      - name: Setup Java
+        if: ${{ contains(inputs.preset, '-windows-') }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: "25"
+
+      - name: Build ${{ inputs.preset }}
+        env:
+          LLAMACPP_REPO: ${{ inputs.llamacpp_repo }}
+          LLAMACPP_COMMIT: ${{ inputs.llamacpp_commit }}
+          BORINGSSL_REPO: ${{ inputs.boringssl_repo }}
+          BORINGSSL_VERSION: ${{ inputs.boringssl_version }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN_READ }}
+          HF_REPO: ${{ vars.HF_REPO }}
+          PRESET: ${{ inputs.preset }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TS_ENDPOINT: ${{ secrets.AZURE_TS_ENDPOINT }}
+          AZURE_TS_ACCOUNT_NAME: ${{ secrets.AZURE_TS_ACCOUNT_NAME }}
+          AZURE_TS_PROFILE_NAME: ${{ secrets.AZURE_TS_PROFILE_NAME }}
+        run: cmake --workflow --preset "$PRESET"
+
+      - name: Deploy
+        if: ${{ inputs.deploy && vars.HF_REPO != '' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: ${{ vars.HF_REPO }}
+          VERSION: ${{ inputs.llamacpp_version }}
+        run: |
+          pip install -U huggingface_hub
+          python scripts/upload.py "$HF_REPO/$VERSION"

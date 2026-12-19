@@ -2902,6 +2902,214 @@
       "generator": "Ninja"
     },
     {
+      "name": "aarch64-windows-opencl-kk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/kk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-lk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/lk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-mk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/mk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+dotprod",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-nk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/nk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+dotprod",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-qk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/qk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+dotprod+i8mm",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-rk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/rk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+fullfp16+dotprod+i8mm",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-sk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/sk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-uk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/uk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+dotprod+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-yk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/yk",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+fullfp16+dotprod+i8mm+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-ml",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/ml",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+sve+sve2",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-ql",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/ql",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+i8mm+sve+sve2",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-qm",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/qm",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_7a+fullfp16+dotprod+i8mm+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-ym",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/ym",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_7a+fullfp16+dotprod+i8mm+sve+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-qn",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/qn",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+i8mm+sve+sve2+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-windows-opencl-probe",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/windows/opencl/probe",
+        "LLAMA_INSTALL_OS": "windows",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_PROBE": "opencl"
+      },
+      "toolchainFile": "toolchains/cross.cmake",
+      "generator": "Ninja"
+    },
+    {
       "name": "aarch64-linux-cuda-75",
       "binaryDir": "build/${presetName}",
       "cacheVariables": {
@@ -6084,6 +6292,126 @@
     {
       "name": "x86_64-windows-vulkan-probe",
       "configurePreset": "x86_64-windows-vulkan-probe",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-kk",
+      "configurePreset": "aarch64-windows-opencl-kk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-lk",
+      "configurePreset": "aarch64-windows-opencl-lk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-mk",
+      "configurePreset": "aarch64-windows-opencl-mk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-nk",
+      "configurePreset": "aarch64-windows-opencl-nk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qk",
+      "configurePreset": "aarch64-windows-opencl-qk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-rk",
+      "configurePreset": "aarch64-windows-opencl-rk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-sk",
+      "configurePreset": "aarch64-windows-opencl-sk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-uk",
+      "configurePreset": "aarch64-windows-opencl-uk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-yk",
+      "configurePreset": "aarch64-windows-opencl-yk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ml",
+      "configurePreset": "aarch64-windows-opencl-ml",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ql",
+      "configurePreset": "aarch64-windows-opencl-ql",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qm",
+      "configurePreset": "aarch64-windows-opencl-qm",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ym",
+      "configurePreset": "aarch64-windows-opencl-ym",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qn",
+      "configurePreset": "aarch64-windows-opencl-qn",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-probe",
+      "configurePreset": "aarch64-windows-opencl-probe",
       "jobs": 0,
       "targets": [
         "llama-install"
@@ -9786,6 +10114,201 @@
         {
           "type": "build",
           "name": "x86_64-windows-vulkan-probe"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-kk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-kk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-kk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-lk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-lk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-lk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-mk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-mk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-mk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-nk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-nk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-nk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-qk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-qk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-rk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-rk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-rk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-sk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-sk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-sk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-uk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-uk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-uk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-yk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-yk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-yk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ml",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-ml"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-ml"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ql",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-ql"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-ql"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qm",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-qm"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-qm"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-ym",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-ym"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-ym"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-qn",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-qn"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-qn"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-windows-opencl-probe",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-windows-opencl-probe"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-windows-opencl-probe"
         }
       ]
     },

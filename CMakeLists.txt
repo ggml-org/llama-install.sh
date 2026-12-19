@@ -138,6 +138,7 @@ else()
 endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/vulkan/stub.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/opencl/stub.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/cuda/stub.cmake")
 
 add_compile_definitions(LLAMA_INSTALL_BUILD=1)
