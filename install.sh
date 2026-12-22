@@ -64,6 +64,17 @@ probe_rocm() {
 	dl_bin llama "$ARCH/$OS/rocm/$CONFIG/llama-app.zst"
 }
 
+probe_opencl() {
+	[ -z "$SKIP_OPENCL" ] && [ "$ARCH" = aarch64 ] && info "Probing OpenCL..." &&
+	dl_bin opencl-probe "$ARCH/$OS/opencl/probe/probe.zst" &&
+	dl_bin featcode "$ARCH/$OS/featcode" &&
+	GPU=$(./opencl-probe) 2>/dev/null &&
+	info "Found: $GPU" &&
+	CONFIG=$(./featcode) 2>/dev/null &&
+	for F in $(./featcode "$CONFIG"); do info "Found: $F"; done &&
+	dl_bin llama "$ARCH/$OS/opencl/$CONFIG/llama-app.zst"
+}
+
 probe_vulkan() {
 	[ -z "$SKIP_VULKAN" ] && info "Probing Vulkan..." &&
 	dl_bin vulkan-probe "$ARCH/$OS/vulkan/probe/probe.zst" &&
@@ -146,6 +157,7 @@ main() {
 		(macos)   [ -x llama ] || probe_metal ;;
 		(linux)   [ -x llama ] || probe_cuda
 		          [ -x llama ] || probe_rocm
+		          [ -x llama ] || probe_opencl
 		          [ -x llama ] || probe_vulkan
 		          [ -x llama ] || probe_cpu ;;
 		(freebsd) [ -x llama ] || probe_cpu ;;

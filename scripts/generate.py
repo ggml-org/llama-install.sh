@@ -430,7 +430,7 @@ def generate_opencl_presets(os_name, arch):
         os_name   = os_name,
         arch      = arch,
         backend   = 'opencl',
-        toolchain = 'toolchains/cross.cmake',
+        toolchain = 'toolchains/opencl.cmake',
         configs   = configs,
     )
 
@@ -446,7 +446,7 @@ def generate_opencl_probe_preset(os_name, arch):
         os_name   = os_name,
         arch      = arch,
         backend   = 'opencl',
-        toolchain = 'toolchains/cross.cmake',
+        toolchain = 'toolchains/opencl.cmake',
         configs   = configs,
     )
 
@@ -626,9 +626,12 @@ def main():
           for preset in (generate_vulkan_presets(os_name, arch),
                          generate_vulkan_probe_preset(os_name, arch))
         ],
-        # OpenCL targets Adreno, which is only on Windows on Arm
-        generate_opencl_presets('windows', 'aarch64'),
-        generate_opencl_probe_preset('windows', 'aarch64'),
+        # OpenCL targets Adreno, which is only on Arm (Windows, and Linux with Qualcomm's OpenCL driver)
+        *[preset
+          for os_name in ['linux', 'windows']
+          for preset in (generate_opencl_presets(os_name, 'aarch64'),
+                         generate_opencl_probe_preset(os_name, 'aarch64'))
+        ],
         *[preset
           for os_name, arch in cuda.PLATFORMS
           for preset in generate_cuda_platform_presets(os_name, arch)

@@ -2902,6 +2902,214 @@
       "generator": "Ninja"
     },
     {
+      "name": "aarch64-linux-opencl-kk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/kk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-lk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/lk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-mk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/mk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+dotprod",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-nk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/nk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+dotprod",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-qk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/qk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+dotprod+i8mm",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-rk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/rk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+fullfp16+dotprod+i8mm",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-sk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/sk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-uk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/uk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_2a+fullfp16+dotprod+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-yk",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/yk",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_4a+fullfp16+dotprod+i8mm+sve",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-ml",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/ml",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+sve+sve2",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-ql",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/ql",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+i8mm+sve+sve2",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-qm",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/qm",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_7a+fullfp16+dotprod+i8mm+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-ym",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/ym",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v8_7a+fullfp16+dotprod+i8mm+sve+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-qn",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/qn",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_FLAGS": "-mcpu=generic+v9a+fullfp16+dotprod+i8mm+sve+sve2+sme",
+        "GGML_OPENCL": "ON",
+        "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
+      "name": "aarch64-linux-opencl-probe",
+      "binaryDir": "build/${presetName}",
+      "cacheVariables": {
+        "LLAMA_INSTALL_DIR": "${sourceDir}/output/aarch64/linux/opencl/probe",
+        "LLAMA_INSTALL_OS": "linux",
+        "LLAMA_INSTALL_ARCH": "aarch64",
+        "LLAMA_INSTALL_PROBE": "opencl"
+      },
+      "toolchainFile": "toolchains/opencl.cmake",
+      "generator": "Ninja"
+    },
+    {
       "name": "aarch64-windows-opencl-kk",
       "binaryDir": "build/${presetName}",
       "cacheVariables": {
@@ -2912,7 +3120,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2926,7 +3134,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2940,7 +3148,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2954,7 +3162,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2968,7 +3176,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2982,7 +3190,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -2996,7 +3204,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3010,7 +3218,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3024,7 +3232,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3038,7 +3246,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3052,7 +3260,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3066,7 +3274,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3080,7 +3288,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3094,7 +3302,7 @@
         "GGML_OPENCL": "ON",
         "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -3106,7 +3314,7 @@
         "LLAMA_INSTALL_ARCH": "aarch64",
         "LLAMA_INSTALL_PROBE": "opencl"
       },
-      "toolchainFile": "toolchains/cross.cmake",
+      "toolchainFile": "toolchains/opencl.cmake",
       "generator": "Ninja"
     },
     {
@@ -6292,6 +6500,126 @@
     {
       "name": "x86_64-windows-vulkan-probe",
       "configurePreset": "x86_64-windows-vulkan-probe",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-kk",
+      "configurePreset": "aarch64-linux-opencl-kk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-lk",
+      "configurePreset": "aarch64-linux-opencl-lk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-mk",
+      "configurePreset": "aarch64-linux-opencl-mk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-nk",
+      "configurePreset": "aarch64-linux-opencl-nk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qk",
+      "configurePreset": "aarch64-linux-opencl-qk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-rk",
+      "configurePreset": "aarch64-linux-opencl-rk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-sk",
+      "configurePreset": "aarch64-linux-opencl-sk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-uk",
+      "configurePreset": "aarch64-linux-opencl-uk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-yk",
+      "configurePreset": "aarch64-linux-opencl-yk",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ml",
+      "configurePreset": "aarch64-linux-opencl-ml",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ql",
+      "configurePreset": "aarch64-linux-opencl-ql",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qm",
+      "configurePreset": "aarch64-linux-opencl-qm",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ym",
+      "configurePreset": "aarch64-linux-opencl-ym",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qn",
+      "configurePreset": "aarch64-linux-opencl-qn",
+      "jobs": 0,
+      "targets": [
+        "llama-install"
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-probe",
+      "configurePreset": "aarch64-linux-opencl-probe",
       "jobs": 0,
       "targets": [
         "llama-install"
@@ -10114,6 +10442,201 @@
         {
           "type": "build",
           "name": "x86_64-windows-vulkan-probe"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-kk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-kk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-kk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-lk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-lk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-lk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-mk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-mk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-mk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-nk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-nk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-nk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-qk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-qk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-rk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-rk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-rk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-sk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-sk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-sk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-uk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-uk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-uk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-yk",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-yk"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-yk"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ml",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-ml"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-ml"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ql",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-ql"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-ql"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qm",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-qm"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-qm"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-ym",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-ym"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-ym"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-qn",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-qn"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-qn"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-linux-opencl-probe",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "aarch64-linux-opencl-probe"
+        },
+        {
+          "type": "build",
+          "name": "aarch64-linux-opencl-probe"
         }
       ]
     },
