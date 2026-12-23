@@ -33,7 +33,7 @@ You can do this by setting environment variables before piping to `sh`:
 
     curl https://llama.app/install.sh | SKIP_CUDA=1 sh
 
-Available options: `SKIP_CUDA=1`, `SKIP_ROCM=1`, `SKIP_VULKAN=1`.
+Available options: `SKIP_CUDA=1`, `SKIP_ROCM=1`, `SKIP_OPENCL=1` (Adreno, Linux on Arm), `SKIP_VULKAN=1`.
 
 ### Windows
 
@@ -44,6 +44,12 @@ Run the following command in `PowerShell`:
 Launch the server:
 
     llama.exe serve -hf unsloth/Qwen3-4B-GGUF:Q4_0
+
+To skip detection for specific backends, set the variables before running the script:
+
+    $env:SKIP_VULKAN = '1'; irm https://llama.app/install.ps1 | iex
+
+Available options: `SKIP_CUDA`, `SKIP_ROCM`, `SKIP_OPENCL` (Adreno, Windows on Arm), `SKIP_VULKAN`.
 
 ## Enjoy!
 
