@@ -614,7 +614,7 @@ def main():
 
     cpu_os_archs = [
         (os_name, arch)
-        for os_name in ['linux', 'windows', 'freebsd']
+        for os_name in ['linux', 'windows']
         for arch in ['aarch64', 'x86_64']
     ]
 

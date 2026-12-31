@@ -8,7 +8,7 @@ It automatically detects your OS, architecture, and GPU capabilities, so you can
 ## Features
 
 - Supported architectures: `x86_64`, `aarch64`.
-- Supported OS: `Linux`, `macOS`, `FreeBSD`, `Windows`.
+- Supported OS: `Linux`, `macOS`, `Windows`.
 - **Automatic detection** for **CPU acceleration**.
 - **Automatic detection** for **GPU acceleration**: `CUDA`, `ROCm`, `Vulkan`, `Metal`.
 - Builds are kept as **lightweight** as possible without compromising performance.

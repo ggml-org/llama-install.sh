@@ -116,9 +116,8 @@ main() {
 	esac
 
 	case "$(uname -s)" in
-	(Linux)   OS=linux ;;
-	(FreeBSD) OS=freebsd ;;
-	(Darwin)  OS=macos ;;
+	(Linux)  OS=linux ;;
+	(Darwin) OS=macos ;;
 	(*) die "OS not supported"
 	esac
 
@@ -160,7 +159,6 @@ main() {
 		          [ -x llama ] || probe_opencl
 		          [ -x llama ] || probe_vulkan
 		          [ -x llama ] || probe_cpu ;;
-		(freebsd) [ -x llama ] || probe_cpu ;;
 		esac
 
 		[ -x llama ] || die \

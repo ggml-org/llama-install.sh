@@ -1,13 +1,5 @@
 [
   {
-    "src": "https://github.com/angt/featcode/releases/download/v10/aarch64-freebsd-featcode",
-    "dst": "output/aarch64/freebsd/featcode"
-  },
-  {
-    "src": "https://github.com/angt/featcode/releases/download/v10/x86_64-freebsd-featcode",
-    "dst": "output/x86_64/freebsd/featcode"
-  },
-  {
     "src": "https://github.com/angt/featcode/releases/download/v10/aarch64-linux-featcode",
     "dst": "output/aarch64/linux/featcode"
   },
@@ -26,14 +18,6 @@
   {
     "src": "https://github.com/angt/featcode/releases/download/v10/x86_64-windows-featcode.exe",
     "dst": "output/x86_64/windows/featcode.exe"
-  },
-  {
-    "src": "https://github.com/angt/unzstd/releases/latest/download/aarch64-freebsd-unzstd",
-    "dst": "output/aarch64/freebsd/unzstd"
-  },
-  {
-    "src": "https://github.com/angt/unzstd/releases/latest/download/x86_64-freebsd-unzstd",
-    "dst": "output/x86_64/freebsd/unzstd"
   },
   {
     "src": "https://github.com/angt/unzstd/releases/latest/download/aarch64-linux-unzstd",
