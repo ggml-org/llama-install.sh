@@ -2,8 +2,6 @@
 
 | Name    | Arch      | Backend      | Version    | Libraries                                              |
 | ------- | --------- | ------------ | ---------- | ------------------------------------------------------ |
-| freebsd | `aarch64` | `cpu`        | FBSD 1.7   | -                                                      |
-| freebsd | `x86_64`  | `cpu`        | FBSD 1.7   | -                                                      |
 | linux   | `aarch64` | `cpu`        | -          | -                                                      |
 | linux   | `aarch64` | `cuda`       | GLIBC 2.35 | `libcuda.so.1`                                         |
 | linux   | `aarch64` | `vulkan`     | GLIBC 2.29 | `libvulkan.so.1`                                       |
