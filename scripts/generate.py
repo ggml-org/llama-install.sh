@@ -415,6 +415,41 @@ def generate_vulkan_probe_preset(os_name, arch):
         configs   = configs,
     )
 
+def generate_opencl_presets(os_name, arch):
+    configs = []
+    for name, flags in CPU_ARCHS[arch].items():
+        cache = {
+            "LLAMA_INSTALL_FLAGS": flags,
+            "GGML_OPENCL": "ON",
+            # the binary kernel library is loaded when found next to llama.exe
+            "GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH": "OFF",
+        }
+        configs.append((name, cache))
+
+    return generate_presets(
+        os_name   = os_name,
+        arch      = arch,
+        backend   = 'opencl',
+        toolchain = 'toolchains/opencl.cmake',
+        configs   = configs,
+    )
+
+def generate_opencl_probe_preset(os_name, arch):
+    configs = []
+    name = "probe"
+    cache = {
+        "LLAMA_INSTALL_PROBE": "opencl",
+    }
+    configs.append((name, cache))
+
+    return generate_presets(
+        os_name   = os_name,
+        arch      = arch,
+        backend   = 'opencl',
+        toolchain = 'toolchains/opencl.cmake',
+        configs   = configs,
+    )
+
 def generate_metal_presets():
     configs = []
     for name, (osx, bf16, mcpu_override) in METAL_ARCHS.items():
@@ -590,6 +625,12 @@ def main():
           for arch in ['aarch64', 'x86_64']
           for preset in (generate_vulkan_presets(os_name, arch),
                          generate_vulkan_probe_preset(os_name, arch))
+        ],
+        # OpenCL targets Adreno, which is only on Arm (Windows, and Linux with Qualcomm's OpenCL driver)
+        *[preset
+          for os_name in ['linux', 'windows']
+          for preset in (generate_opencl_presets(os_name, 'aarch64'),
+                         generate_opencl_probe_preset(os_name, 'aarch64'))
         ],
         *[preset
           for os_name, arch in cuda.PLATFORMS

@@ -88,6 +88,20 @@ function ProbeROCm {
     Download "llama.exe" "$ARCH/windows/rocm/$CONFIG/llama-app.exe.zst" | Out-Null
 }
 
+function ProbeOpenCL {
+    if ($env:SKIP_OPENCL) { return }
+    if ($ARCH -ne "aarch64") { return }
+    "Probing OpenCL..."
+    if (!(Download "opencl-probe.exe" "$ARCH/windows/opencl/probe/probe.exe.zst")) { return }
+    if (!(Download "featcode.exe" "$ARCH/windows/featcode.exe")) { return }
+    $GPU = & "$DIR\opencl-probe.exe" 2>$null
+    if ($LASTEXITCODE) { return }
+    "Found: $GPU"
+    $CONFIG = & "$DIR\featcode.exe" 2>$null
+    & "$DIR\featcode.exe" $CONFIG 2>$null | % { "Found: $_" }
+    Download "llama.exe" "$ARCH/windows/opencl/$CONFIG/llama-app.exe.zst" | Out-Null
+}
+
 function ProbeVulkan {
     if ($env:SKIP_VULKAN) { return }
     "Probing Vulkan..."
@@ -144,6 +158,7 @@ function Main {
 
     if (!(Test-Path "$DIR\llama.exe")) { ProbeCUDA   }
     if (!(Test-Path "$DIR\llama.exe")) { ProbeROCm   }
+    if (!(Test-Path "$DIR\llama.exe")) { ProbeOpenCL }
     if (!(Test-Path "$DIR\llama.exe")) { ProbeVulkan }
     if (!(Test-Path "$DIR\llama.exe")) { ProbeCPU    }
     if (!(Test-Path "$DIR\llama.exe")) {
